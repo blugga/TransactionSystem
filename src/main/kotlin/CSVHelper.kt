@@ -31,7 +31,7 @@ fun writeBalances(path: String, accounts: List<Account>) {
         accounts.forEach { account ->
             val balanceDollars = account.balance/ 100
             val balanceCents = account.balance % 100
-            writer.write("${account.id},${balanceDollars}.${balanceCents}")
+            writer.write("${account.id},${balanceDollars}.${balanceCents.toString().padStart(2, '0')}")
             writer.newLine()
         }
     }
