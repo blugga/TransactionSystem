@@ -8,8 +8,8 @@ fun parseBalances(path: String): List<Account> {
         val tokens = line.split(",")
         val accountId = tokens[0]
         val balanceDouble = tokens[1].toDouble()
-        val balanceInt = (balanceDouble * 100).toInt()
-        Account(accountId, balanceInt)
+        val balanceLong = (balanceDouble * 100).toLong()
+        Account(accountId, balanceLong)
     }
 }
 
@@ -19,8 +19,8 @@ fun parseTransactions(path: String): List<Transaction> {
         val fromId = tokens[0]
         val toId = tokens[1]
         val amountDouble = tokens[2].toDouble()
-        val amountInt = (amountDouble * 100).toInt()
-        Transaction(fromId, toId, amountInt)
+        val amountLong = (amountDouble * 100).toLong()
+        Transaction(fromId, toId, amountLong)
     }
 }
 
