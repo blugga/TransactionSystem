@@ -92,6 +92,10 @@ fun transactionProcessorTests(name: String, tpFac: () -> TransactionProcessor) =
                     tp.process(Transaction("1212343433335665", "1111234522226789", -10))
                 }
                 exception.amount shouldBe -10
+                val exception2 = shouldThrow<TransactionException.InvalidAmount> {
+                    tp.process(Transaction("1212343433335665", "1111234522226789", 0))
+                }
+                exception2.amount shouldBe 0
             }
             it("throws InsufficientBalance exception when from account balance is less than amount") {
                 val exception = shouldThrow<TransactionException.InsufficientBalance> {
