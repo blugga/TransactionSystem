@@ -81,6 +81,12 @@ fun transactionProcessorTests(name: String, tpFac: () -> TransactionProcessor) =
                 }
                 exception.id shouldBe "0000000000000000"
             }
+            it("throws SenderIsReceiver exception when source and destination account are the same"){
+                val exception = shouldThrow<TransactionException.SenderIsReceiver> {
+                    tp.process(Transaction("1111234522226789", "1111234522226789", 10))
+                }
+                exception.id shouldBe "1111234522226789"
+            }
             it("throws InvalidAmount exception when amount is less than or equal to zero") {
                 val exception = shouldThrow<TransactionException.InvalidAmount> {
                     tp.process(Transaction("1212343433335665", "1111234522226789", -10))
