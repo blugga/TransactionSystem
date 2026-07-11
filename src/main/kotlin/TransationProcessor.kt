@@ -12,13 +12,14 @@ interface TransactionProcessor {
 class AccountsNotInitializedException : Exception()
 
 sealed class InitializationException(message: String) : Exception(message) {
-    class DuplicateAccountId(id: String) : InitializationException("Duplicate account id: $id")
-    class NegativeBalance(id: String) : InitializationException("Account $id balance cannot be negative")
+    data class DuplicateAccountId(val id: String) : InitializationException("Duplicate account id: $id")
+    data class NegativeBalance(val id: String, val balance: Int) : InitializationException("Account $id balance of $balance cannot be negative")
 }
 
 sealed class TransactionException(message: String) : Exception(message) {
-    class InvalidAmount(message: String) : TransactionException(message)
-    class AccountNotFound(message: String) : TransactionException(message)
+    data class InvalidAmount(val amount: Int) : TransactionException("Amount of $amount must be greater than zero")
+    data class AccountNotFound(val id: String) : TransactionException("Account $id not found")
+    data class InsufficientBalance(val id: String, val balance: Int, val amount: Int) : TransactionException("Account $id had balance $balance, insufficient for $amount transaction ")
 }
 
 class InMemoryTP : TransactionProcessor {
@@ -28,7 +29,7 @@ class InMemoryTP : TransactionProcessor {
         this.accounts.clear()
         accounts.forEach { account ->
             if (this.accounts.contains(account.id)) throw InitializationException.DuplicateAccountId(account.id)
-            if (account.balance < 0) throw InitializationException.NegativeBalance(account.id)
+            if (account.balance < 0) throw InitializationException.NegativeBalance(account.id, account.balance)
 
             this.accounts[account.id] = account
         }
@@ -41,7 +42,16 @@ class InMemoryTP : TransactionProcessor {
 
     override fun process(transaction: Transaction) {
         if (accounts.isEmpty()) throw AccountsNotInitializedException()
-        TODO("Not yet implemented")
+        val fromAccount = accounts[transaction.from] ?: throw TransactionException.AccountNotFound(transaction.from)
+        val toAccount = accounts[transaction.to] ?: throw TransactionException.AccountNotFound(transaction.to)
+
+        if (transaction.amount <= 0) throw TransactionException.InvalidAmount(transaction.amount)
+
+        if (fromAccount.balance < transaction.amount) throw TransactionException.InsufficientBalance(fromAccount.id, fromAccount.balance, transaction.amount)
+
+        accounts[fromAccount.id] = fromAccount.copy(balance = fromAccount.balance - transaction.amount)
+        accounts[toAccount.id] = toAccount.copy(balance = toAccount.balance + transaction.amount)
+
     }
 }
 
