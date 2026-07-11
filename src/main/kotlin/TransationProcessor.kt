@@ -52,7 +52,7 @@ class InMemoryTP : TransactionProcessor {
         if (fromAccount.balance < transaction.amount) throw TransactionException.InsufficientBalance(fromAccount.id, fromAccount.balance, transaction.amount)
 
         accounts[fromAccount.id] = fromAccount.copy(balance = fromAccount.balance - transaction.amount)
-        accounts[toAccount.id] = toAccount.copy(balance = toAccount.balance + transaction.amount)
+        accounts[toAccount.id] = toAccount.copy(balance = toAccount.balance + transaction.amount) // overflow
 
     }
 }

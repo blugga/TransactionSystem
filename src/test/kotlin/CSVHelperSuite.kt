@@ -27,7 +27,7 @@ class CSVHelperSuite : DescribeSpec({
                 tempFile.delete()
             }
         }
-        it("can parse transactions") {
+        it("can parse transactions to total cents format") {
             val tempFile = Files.createTempFile("tp_csv_tests", ".csv").toFile()
             try {
                 val contentToPartition = """
@@ -48,7 +48,7 @@ class CSVHelperSuite : DescribeSpec({
             }
 
         }
-        it("can write output") {
+        it("can write output in dollar format") {
             val accounts = listOf(
                 Account("1111111111111111", 10000),
                 Account("2222222222222222", 7777),
