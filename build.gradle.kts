@@ -1,6 +1,7 @@
 plugins {
     kotlin("jvm") version "2.3.20"
     id("io.kotest").version("6.2.2")
+    application
 }
 
 group = "net.marcusw"
@@ -8,6 +9,10 @@ version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
+}
+
+application {
+    mainClass = "MainKt"
 }
 
 dependencies {

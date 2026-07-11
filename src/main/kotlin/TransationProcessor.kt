@@ -3,7 +3,8 @@ interface TransactionProcessor {
     // Initialize account balances, clearing existing data if it exists
     fun initBalances(accounts: List<Account>)
 
-    fun getBalances(): List<Account>
+    // Return read only state of balances
+    fun getBalances(): Map<String, Account>
 
     fun process(transaction: Transaction)
 }
@@ -33,9 +34,9 @@ class InMemoryTP : TransactionProcessor {
         }
     }
 
-    override fun getBalances(): List<Account> {
+    override fun getBalances(): Map<String, Account> {
         if (accounts.isEmpty()) throw AccountsNotInitializedException()
-        TODO("Not yet implemented")
+        return accounts
     }
 
     override fun process(transaction: Transaction) {

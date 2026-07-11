@@ -2,6 +2,8 @@ import io.kotest.assertions.throwables.shouldNotThrowAny
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.DescribeSpec
 import io.kotest.core.spec.style.describeSpec
+import io.kotest.matchers.collections.shouldContain
+import io.kotest.matchers.shouldBe
 
 class TransactionProcessorSuite: DescribeSpec({
     include(transactionProcessorTests("inMemory") { InMemoryTP() })
@@ -43,6 +45,20 @@ fun transactionProcessorTests(name: String, tpFac: () -> TransactionProcessor) =
             it("succeeds with valid account list") {
                 shouldNotThrowAny {
                     tp.initBalances(validAccounts)
+                }
+            }
+        }
+
+        context("when retrieving balances") {
+            it("returns identical results to initialization") {
+                val tp = tpFac()
+                tp.initBalances(validAccounts)
+                val balances = tp.getBalances()
+
+                balances.size shouldBe validAccounts.size
+
+                validAccounts.forEach { account ->
+                    balances.values shouldContain (account)
                 }
             }
         }
