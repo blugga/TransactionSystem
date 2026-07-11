@@ -28,6 +28,10 @@ kotest {
     enablePowerAssert = true
 }
 
+tasks.run {
+    args("balances.csv", "transactions.csv")
+}
+
 tasks.test {
     useJUnitPlatform()
     testLogging {
