@@ -1,8 +1,8 @@
 interface TransactionProcessor {
     /**
-     *  Consider moving to constructor/init block
+     *  Could consider moving to constructor/init block, would remove need for uninitialized case.
      *  Initialize account balances, clearing existing data if it exists
-     *  Consider allowing partial success, ie drop accounts with invalid balance or non 16 digit names
+     *  Could consider allowing partial success, ie drop accounts with invalid balance or non 16 digit names
      */
     fun initBalances(accounts: List<Account>)
 
@@ -45,7 +45,7 @@ class InMemoryTP : TransactionProcessor {
     }
 
     override fun getBalances(): Map<String, Account> {
-        if (accounts.isEmpty()) throw AccountsNotInitializedException()
+        if (accounts.isEmpty()) throw AccountsNotInitializedException() // or could just return empty Map.
         return accounts
     }
 

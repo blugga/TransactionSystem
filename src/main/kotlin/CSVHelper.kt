@@ -1,7 +1,7 @@
 import java.io.File
 
 /**
- * Assuming valid input, ignoring cases like escaped commas etc
+ * Assuming valid input, ignoring cases like escaped commas etc, not huge files requiring buffered reading
  */
 fun parseBalances(path: String): List<Account> {
     return File(path).readLines().map { line ->

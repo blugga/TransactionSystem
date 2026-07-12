@@ -4,6 +4,7 @@ fun main (args: Array<String>) {
 
     val outputPath = args.getOrElse(2) { "output.csv" }
 
+    // Probably fine to allow empty list of accounts/transactions. Likely would WARN log in real scenario
     val accounts = parseBalances(balancePath)
     val transactions = parseTransactions(transactionPath)
 
