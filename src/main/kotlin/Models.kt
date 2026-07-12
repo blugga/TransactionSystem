@@ -11,4 +11,8 @@ data class Transaction(
     val from: String,
     val to: String,
     val amount: Long
-)
+) {
+    override fun toString(): String {
+        return "Transaction(from=$from, to=$to, amount=${printMoney(amount)}"
+    }
+}

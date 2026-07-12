@@ -11,9 +11,6 @@ interface TransactionProcessor {
      */
     fun getBalances(): Map<String, Account>
 
-    /**
-     * Could also allow partial success here, and return a list of failed transactions
-     */
     fun process(transaction: Transaction)
 }
 
@@ -21,14 +18,14 @@ class AccountsNotInitializedException : Exception()
 
 sealed class InitializationException(message: String) : Exception(message) {
     data class DuplicateAccountId(val id: String) : InitializationException("Duplicate account id: $id")
-    data class NegativeBalance(val id: String, val balance: Long) : InitializationException("Account $id balance of $balance cannot be negative")
+    data class NegativeBalance(val id: String, val balance: Long) : InitializationException("Account $id balance of ${printMoney(balance)} cannot be negative")
 }
 
 sealed class TransactionException(message: String) : Exception(message) {
     data class InvalidAmount(val amount: Long) : TransactionException("Amount of $amount must be greater than zero")
     data class AccountNotFound(val id: String) : TransactionException("Account $id not found")
     data class SenderIsReceiver(val id: String): TransactionException("Account $id is both sender and receiver")
-    data class InsufficientBalance(val id: String, val balance: Long, val amount: Long) : TransactionException("Account $id has balance $balance, insufficient for $amount transaction ")
+    data class InsufficientBalance(val id: String, val balance: Long, val amount: Long) : TransactionException("Account $id has balance $${printMoney(balance)}, insufficient for $${printMoney(amount)} transaction ")
 }
 
 class InMemoryTP : TransactionProcessor {

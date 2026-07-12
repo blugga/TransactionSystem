@@ -1,4 +1,5 @@
 import java.io.File
+import kotlin.math.abs
 
 /**
  * Assuming valid input, ignoring cases like escaped commas etc, not huge files requiring buffered reading
@@ -29,10 +30,13 @@ fun writeBalances(path: String, accounts: List<Account>) {
 
     output.bufferedWriter().use { writer ->
         accounts.forEach { account ->
-            val balanceDollars = account.balance/ 100
-            val balanceCents = account.balance % 100
-            writer.write("${account.id},${balanceDollars}.${balanceCents.toString().padStart(2, '0')}")
-            writer.newLine()
+            writer.write("${account.id},${printMoney(account.balance)}\n")
         }
     }
+}
+
+fun printMoney(balance: Long): String {
+    val balanceDollars = balance / 100
+    val balanceCents = abs(balance) % 100
+    return "${balanceDollars}.${balanceCents.toString().padStart(2, '0')}"
 }
